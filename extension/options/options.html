@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- webpage-ss-to-md-converter — options.html -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClipMD Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-card">
+      <header>
+        <div class="brand-mark">MD</div>
+        <div>
+          <h1>ClipMD Options</h1>
+          <p>Choose how picked regions become Markdown.</p>
+        </div>
+      </header>
+
+      <section aria-labelledby="mode-heading">
+        <h2 id="mode-heading">Default conversion mode</h2>
+        <div class="mode-list">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="llm">
+            <span>
+              <strong>LLM</strong>
+              <small>Leanest output for prompts. Keeps text and structure, strips link URLs, and compacts images.</small>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="reference">
+            <span>
+              <strong>Reference</strong>
+              <small>Preserves links for citations and later lookup, while omitting image payloads.</small>
+            </span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="archive">
+            <span>
+              <strong>Archive</strong>
+              <small>Keeps the richest representation, including links and image references.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section aria-labelledby="frontmatter-heading">
+        <h2 id="frontmatter-heading">Metadata</h2>
+        <label class="check-option">
+          <input id="frontmatter" type="checkbox">
+          <span>
+            <strong>Include frontmatter</strong>
+            <small>Add YAML metadata such as title, source URL, and clip date to exported Markdown.</small>
+          </span>
+        </label>
+      </section>
+
+      <div class="save-row">
+        <span id="save-status" role="status" aria-live="polite"></span>
+      </div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

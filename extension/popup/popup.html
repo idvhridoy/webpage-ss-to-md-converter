@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- webpage-ss-to-md-converter — popup.html -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClipMD</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <div class="brand-row">
+        <div class="brand-mark">MD</div>
+        <div>
+          <h1>ClipMD</h1>
+          <p>Webpage regions → Markdown</p>
+        </div>
+      </div>
+
+      <button id="pick-region" class="primary-action" type="button">🎯 Pick a region</button>
+      <p id="status" class="status" role="status" aria-live="polite">Checking this page…</p>
+
+      <footer class="footer-row">
+        <button id="open-options" class="text-link" type="button">Options</button>
+        <span id="version" class="version"></span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

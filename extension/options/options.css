@@ -1,0 +1,144 @@
+/* webpage-ss-to-md-converter — options.css */
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f1220;
+  color: #f4f6fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background:
+    radial-gradient(circle at top right, rgba(124, 92, 255, 0.16), transparent 34rem),
+    #0f1220;
+}
+
+.options-card {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(17, 19, 31, 0.94);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 26px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5850ec, #8b5cf6);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+header p {
+  margin-top: 4px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+section {
+  margin-top: 24px;
+}
+
+h2 {
+  margin-bottom: 10px;
+  color: #c7d2fe;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mode-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mode-option,
+.check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.mode-option:hover,
+.check-option:hover,
+.mode-option:has(input:checked) {
+  border-color: rgba(139, 92, 246, 0.62);
+  background: rgba(124, 92, 255, 0.08);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: #7c3aed;
+}
+
+strong,
+small {
+  display: block;
+}
+
+strong {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+small {
+  color: #9ca3af;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.save-row {
+  min-height: 24px;
+  margin-top: 20px;
+  color: #7ee2b2;
+  font-size: 13px;
+}
+
+#save-status {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+#save-status.visible {
+  opacity: 1;
+}

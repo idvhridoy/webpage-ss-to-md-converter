@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Q3 2025 Regional Sales Report — FinBoard (FIXTURE, dense tables)</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f5f7; color: #23282e; font-size: 14px; }
+  .bar { background: #14304f; color: #fff; padding: 12px 24px; }
+  .bar h1 { margin: 0; font-size: 17px; font-weight: 650; }
+  .bar .sub { color: #9db4cf; font-size: 12.5px; margin-top: 2px; }
+  .page { max-width: 1000px; margin: 24px auto; padding: 0 18px; }
+  .panel { background: #fff; border: 1px solid #dde1e7; border-radius: 7px; padding: 18px 20px; margin-bottom: 20px; }
+  .panel h2 { font-size: 16px; margin: 0 0 12px; }
+  table.fin { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.fin th, table.fin td { border: 1px solid #d7dce3; padding: 6px 9px; }
+  table.fin thead th { background: #eef1f5; font-weight: 650; text-align: center; }
+  table.fin td.num, table.fin th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.fin td.rowh, table.fin th[scope=row] { text-align: left; font-weight: 600; background: #fafbfc; }
+  table.fin tr.subtotal td { background: #f0f4f9; font-weight: 650; }
+  table.fin tr.grand td { background: #14304f; color: #fff; font-weight: 700; }
+  table.fin table.inner { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; }
+  table.fin table.inner th, table.fin table.inner td { border: 1px solid #e2e6ec; padding: 4px 7px; font-weight: 400; background: #fff; }
+  table.fin table.inner th { background: #f5f7fa; font-weight: 600; }
+  details.panel details, details summary { cursor: pointer; }
+  details summary { font-weight: 600; color: #1a5fa8; }
+  .foot { text-align: center; color: #8b93a0; font-size: 12px; padding: 20px; }
+  caption { caption-side: top; font-weight: 650; text-align: left; padding-bottom: 8px; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>FinBoard — Q3 2025 Regional Sales Report</h1>
+  <div class="sub">Generated 2025-10-05 · figures in thousands of USD unless noted · fictional fixture data</div>
+</div>
+
+<div class="page">
+
+  <div class="panel">
+    <h2>Revenue by region and product line</h2>
+    <table class="fin">
+      <caption>Table 1 — Consolidated revenue (USD thousands)</caption>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2">Region</th>
+          <th scope="col" colspan="3">Product line</th>
+          <th scope="col" rowspan="2" class="num">Total</th>
+          <th scope="col" rowspan="2" class="num">YoY</th>
+        </tr>
+        <tr>
+          <th scope="col" class="num">Hardware</th>
+          <th scope="col" class="num">Software</th>
+          <th scope="col" class="num">Services</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">North America</th>
+          <td class="num">1,240.5</td>
+          <td class="num">2,118.9</td>
+          <td class="num">764.2</td>
+          <td class="num">4,123.6</td>
+          <td class="num">+8.4%</td>
+        </tr>
+        <tr>
+          <th scope="row">Europe</th>
+          <td class="num">918.3</td>
+          <td class="num">1,540.0</td>
+          <td class="num">612.7</td>
+          <td class="num">3,071.0</td>
+          <td class="num">+5.1%</td>
+        </tr>
+        <tr>
+          <th scope="row" rowspan="2">Asia-Pacific</th>
+          <td class="num">655.1</td>
+          <td class="num">990.4</td>
+          <td class="num">301.9</td>
+          <td class="num">1,947.4</td>
+          <td class="num">+14.9%</td>
+        </tr>
+        <tr>
+          <!-- adversarial: a whole nested table inside one cell -->
+          <td colspan="4">
+            <table class="inner">
+              <caption>Table 1a — APAC country breakdown (nested table)</caption>
+              <thead>
+                <tr><th scope="col">Country</th><th scope="col" class="num">Hardware</th><th scope="col" class="num">Software</th><th scope="col" class="num">Services</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Bangladesh</td><td class="num">120.4</td><td class="num">210.8</td><td class="num">55.2</td></tr>
+                <tr><td>India</td><td class="num">310.7</td><td class="num">470.1</td><td class="num">160.0</td></tr>
+                <tr><td>Singapore</td><td class="num">224.0</td><td class="num">309.5</td><td class="num">86.7</td></tr>
+              </tbody>
+            </table>
+          </td>
+          <td class="num">—</td>
+        </tr>
+        <tr>
+          <th scope="row">Latin America</th>
+          <td class="num">212.6</td>
+          <td class="num">305.8</td>
+          <td class="num">98.4</td>
+          <td class="num">616.8</td>
+          <td class="num">-2.3%</td>
+        </tr>
+        <tr class="subtotal">
+          <th scope="row">Subtotal (all regions)</th>
+          <td class="num">3,026.5</td>
+          <td class="num">4,955.1</td>
+          <td class="num">1,777.2</td>
+          <td class="num">9,758.8</td>
+          <td class="num">+7.0%</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="grand">
+          <td>Grand total incl. other income</td>
+          <td class="num" colspan="3">—</td>
+          <td class="num">10,112.4</td>
+          <td class="num">+6.8%</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <details class="panel">
+    <summary>Quarterly trend detail (table inside &lt;details&gt;) — click to expand</summary>
+    <table class="fin" style="margin-top:12px">
+      <caption>Table 2 — Quarterly software revenue trend</caption>
+      <thead>
+        <tr>
+          <th scope="col">Region</th>
+          <th scope="col" class="num">Q4 2024</th>
+          <th scope="col" class="num">Q1 2025</th>
+          <th scope="col" class="num">Q2 2025</th>
+          <th scope="col" class="num">Q3 2025</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">North America</th><td class="num">1,802.2</td><td class="num">1,905.6</td><td class="num">2,001.3</td><td class="num">2,118.9</td></tr>
+        <tr><th scope="row">Europe</th><td class="num">1,388.9</td><td class="num">1,412.0</td><td class="num">1,497.5</td><td class="num">1,540.0</td></tr>
+        <tr><th scope="row">Asia-Pacific</th><td class="num">791.5</td><td class="num">850.2</td><td class="num">922.8</td><td class="num">990.4</td></tr>
+        <tr><th scope="row">Latin America</th><td class="num">330.1</td><td class="num">318.7</td><td class="num">309.0</td><td class="num">305.8</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <div class="panel">
+    <h2>Notes</h2>
+    <ul>
+      <li>APAC growth driven primarily by software renewals in India and Bangladesh.</li>
+      <li>Latin America decline reflects currency effects; constant-currency growth was +1.4%.</li>
+      <li>"Other income" of 353.6k (one-time license settlement) is excluded from product-line columns.</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="foot">FinBoard fixture — fictional data for converter testing only.</div>
+
+</body>
+</html>

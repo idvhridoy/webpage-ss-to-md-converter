@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site Health Dashboard — ScanReport (FIXTURE, shadow DOM)</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Arial, sans-serif; margin: 0; background: #f1f3f6; color: #262c34; }
+  .appbar { background: #212b36; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 20px; }
+  .appbar h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .appbar span.env { background: #d94f3d; font-size: 11px; padding: 2px 8px; border-radius: 9px; letter-spacing: .5px; }
+  .page { max-width: 980px; margin: 26px auto; padding: 0 20px; }
+  .intro { color: #5d6773; margin-bottom: 18px; }
+  .light-dom-note { background: #fff8e1; border: 1px solid #ecdc9a; padding: 12px 16px; border-radius: 6px; margin: 18px 0; font-size: 13.5px; }
+  .below { margin-top: 26px; background: #fff; border: 1px solid #dde2e9; border-radius: 6px; padding: 16px 18px; }
+</style>
+</head>
+<body>
+
+<div class="appbar">
+  <h1>ScanReport — Site Health Dashboard</h1>
+  <span class="env">FIXTURE</span>
+</div>
+
+<div class="page">
+  <p class="intro">This dashboard renders its report widgets as <strong>web components with open shadow roots</strong> — the same architecture used by msn.com and many enterprise consoles. The report below is NOT in the light DOM; querying <code>document.querySelector('.kv-row')</code> on this page finds nothing. The extension's extractor must pierce the shadow boundary to capture it.</p>
+
+  <!-- The custom element: its ENTIRE report content lives inside its shadow root -->
+  <health-report id="report-widget" domain="besteducationpage.com"></health-report>
+
+  <div class="light-dom-note">
+    <strong>What "correct" looks like:</strong> if you clip the widget above, the markdown must contain the scan date, overall score, the key-value rows (Server, CDN, SSL expiry, Uptime), and the checks table — even though none of those nodes are in the page's light DOM.
+  </div>
+
+  <div class="below">
+    <h3>Light-DOM content below the widget (control)</h3>
+    <p>This ordinary paragraph and the second widget below verify that mixing shadow and light content in one clip works.</p>
+    <uptime-badge months="12"></uptime-badge>
+  </div>
+</div>
+
+<script>
+// ---- fixture JS: constructs open shadow roots, mimicking msn.com-style components ----
+(function () {
+  var css = `
+    :host { display: block; }
+    .widget { background: #fff; border: 1px solid #dde2e9; border-radius: 8px; overflow: hidden; font-size: 14px; }
+    .whead { background: #212b36; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .whead h2 { margin: 0; font-size: 15px; font-weight: 650; }
+    .score { background: #22a15f; color: #fff; font-weight: 700; padding: 3px 12px; border-radius: 12px; font-size: 13px; }
+    .kv { padding: 4px 0; }
+    .kv-row { display: flex; padding: 7px 18px; border-bottom: 1px solid #f0f2f5; }
+    .kv-row:nth-child(even) { background: #fafbfc; }
+    .kv-label { flex: 0 0 170px; font-weight: 600; color: #49525e; }
+    .kv-value { flex: 1; }
+    table.checks { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+    table.checks th, table.checks td { border: 1px solid #e4e8ee; padding: 6px 10px; text-align: left; }
+    table.checks th { background: #f2f4f7; }
+    .pass { color: #1e7e34; font-weight: 600; }
+    .warn { color: #b57614; font-weight: 600; }
+    .fail { color: #c23030; font-weight: 600; }
+  `;
+
+  var html = `
+    <div class="widget">
+      <div class="whead">
+        <h2>Health report: besteducationpage.com</h2>
+        <span class="score">87 / 100</span>
+      </div>
+      <div class="kv">
+        <div class="kv-row"><span class="kv-label">Scan date</span><span class="kv-value">2025-11-14 08:30 UTC</span></div>
+        <div class="kv-row"><span class="kv-label">Server</span><span class="kv-value">nginx/1.24.0 (Ubuntu, 45.90.12.44)</span></div>
+        <div class="kv-row"><span class="kv-label">CDN</span><span class="kv-value">Cloudflare — cache HIT ratio 91%</span></div>
+        <div class="kv-row"><span class="kv-label">SSL expires</span><span class="kv-value">2026-01-09 (56 days remaining)</span></div>
+        <div class="kv-row"><span class="kv-label">Uptime (30d)</span><span class="kv-value">99.97% — one 11-minute outage on 2025-10-28</span></div>
+      </div>
+      <table class="checks">
+        <thead>
+          <tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTTPS redirect</td><td class="pass">PASS</td><td>301 to https, single hop</td></tr>
+          <tr><td>HSTS header</td><td class="warn">WARN</td><td>max-age only 86400, recommend 31536000</td></tr>
+          <tr><td>Compression</td><td class="pass">PASS</td><td>gzip enabled, 74% savings on HTML</td></tr>
+          <tr><td>Mixed content</td><td class="fail">FAIL</td><td>2 images loaded over http on /about</td></tr>
+          <tr><td>DNSSEC</td><td class="warn">WARN</td><td>Zone unsigned</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  customElements.define('health-report', class extends HTMLElement {
+    constructor() {
+      super();
+      var root = this.attachShadow({ mode: 'open' });
+      var style = document.createElement('style');
+      style.textContent = css;
+      var wrap = document.createElement('div');
+      wrap.innerHTML = html;
+      root.appendChild(style);
+      root.appendChild(wrap);
+    }
+  });
+
+  // A second, simpler component — badge rendered in shadow DOM
+  customElements.define('uptime-badge', class extends HTMLElement {
+    constructor() {
+      super();
+      var root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>span{display:inline-block;background:#e6f4ea;color:#1e7e34;border:1px solid #b7e0c2;padding:6px 14px;border-radius:16px;font-size:13px;font-weight:600}</style>'
+        + '<span>Uptime monitor: ' + (this.getAttribute('months') || '12') + ' months incident-free streak before Oct 2025</span>';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
